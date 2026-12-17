@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puranam Mind Game</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#25145c,#087e91);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: white;
+  color: #222;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 450px;
+  margin: 30px auto;
+}
+button {
+  padding: 13px;
+  margin: 7px;
+  width: 90%;
+  border: none;
+  border-radius: 10px;
+  background: #5935c5;
+  color: white;
+  font-size: 17px;
+}
+h1 { color: #ffe16b; }
+#score { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>🕉️ PURANAM MIND GAME</h1>
+<p>Telugu + English</p>
+
+<div class="card">
+<h2 id="question">Who is the father of Lord Ganesha?</h2>
+<div id="answers"></div>
+<p id="result"></p>
+<p id="score">Score: 0</p>
+<button onclick="nextQuestion()">Next Question ➜</button>
+</div>
+
+<script>
+const questions = [
+{
+q:"Who is the father of Lord Ganesha?",
+t:"వినాయకుడి తండ్రి ఎవరు?",
+a:["Shiva","Vishnu","Brahma","Indra"],
+c:0
+},
+{
+q:"Who wrote Ramayana?",
+t:"రామాయణాన్ని ఎవరు రచించారు?",
+a:["Vyasa","Valmiki","Kalidasa","Narada"],
+c:1
+},
+{
+q:"Who is the mother of Lord Krishna?",
+t:"శ్రీకృష్ణుడి తల్లి ఎవరు?",
+a:["Yashoda","Kaushalya","Devaki","Sita"],
+c:2
+},
+{
+q:"Who is the king of Lanka?",
+t:"లంక రాజు ఎవరు?",
+a:["Ravana","Sugriva","Vibhishana","Indrajit"],
+c:0
+},
+{
+q:"Who gave Bhagavad Gita?",
+t:"భగవద్గీతను ఎవరు బోధించారు?",
+a:["Arjuna","Krishna","Bhishma","Drona"],
+c:1
+}
+];
+
+let index = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+ answered = false;
+ document.getElementById("result").innerText = "";
+ let q = questions[index];
+ document.getElementById("question").innerHTML =
+ q.q + "<br><br>" + q.t;
+ let html = "";
+ q.a.forEach((answer,i) => {
+ html += `<button onclick="checkAnswer(${i})">${answer}</button>`;
+ });
+ document.getElementById("answers").innerHTML = html;
+ document.getElementById("score").innerText = "Score: " + score;
+}
+
+function checkAnswer(i) {
+ if(answered) return;
+ answered = true;
+ if(i === questions[index].c) {
+ score++;
+ document.getElementById("result").innerText = "Correct! 🎉";
+ } else {
+ document.getElementById("result").innerText = "Try again next time!";
+ }
+ document.getElementById("score").innerText = "Score: " + score;
+}
+
+function nextQuestion() {
+ index++;
+ if(index >= questions.length) {
+ document.querySelector(".card").innerHTML =
+ "<h2>Game Completed! 🏆</h2><h3>Your Score: " +
+ score + " / " + questions.length +
+ "</h3><button onclick='location.reload()'>Play Again</button>";
+ return;
+ }
+ showQuestion();
+}
+showQuestion();
+</script>
+</body>
+  </html>
+  
