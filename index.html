@@ -3,128 +3,143 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puranam Mind Game</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#25145c,#087e91);
-  color: white;
-  text-align: center;
-  padding: 20px;
+body{
+background:linear-gradient(135deg,#211052,#087e91);
+color:white;font-family:Arial;text-align:center;padding:15px
 }
-.card {
-  background: white;
-  color: #222;
-  padding: 25px;
-  border-radius: 18px;
-  max-width: 450px;
-  margin: 30px auto;
+.card{
+background:white;color:#222;border-radius:18px;
+padding:20px;margin:20px auto;max-width:450px
 }
-button {
-  padding: 13px;
-  margin: 7px;
-  width: 90%;
-  border: none;
-  border-radius: 10px;
-  background: #5935c5;
-  color: white;
-  font-size: 17px;
+button{
+background:#5935c5;color:white;border:0;padding:13px;
+margin:7px;border-radius:10px;width:95%;font-size:16px
 }
-h1 { color: #ffe16b; }
-#score { font-weight: bold; }
+h1{color:#ffe16b}
+#result{font-weight:bold;color:#087e50}
 </style>
 </head>
 <body>
 
 <h1>🕉️ PURANAM MIND GAME</h1>
-<p>Telugu + English</p>
+<h3>తెలుగు + English</h3>
 
 <div class="card">
-<h2 id="question">Who is the father of Lord Ganesha?</h2>
+<h2 id="level"></h2>
+<h3 id="question"></h3>
 <div id="answers"></div>
 <p id="result"></p>
-<p id="score">Score: 0</p>
-<button onclick="nextQuestion()">Next Question ➜</button>
+<h3 id="score">Score: 0</h3>
+<button onclick="next()">Next Question ➜</button>
 </div>
 
 <script>
 const questions = [
 {
-q:"Who is the father of Lord Ganesha?",
+q:"Who is the father of Ganesha?",
 t:"వినాయకుడి తండ్రి ఎవరు?",
-a:["Shiva","Vishnu","Brahma","Indra"],
-c:0
+a:["Shiva - శివుడు","Vishnu - విష్ణువు","Brahma - బ్రహ్మ","Indra - ఇంద్రుడు"],c:0
 },
 {
 q:"Who wrote Ramayana?",
 t:"రామాయణాన్ని ఎవరు రచించారు?",
-a:["Vyasa","Valmiki","Kalidasa","Narada"],
-c:1
+a:["Vyasa - వ్యాసుడు","Valmiki - వాల్మీకి","Narada - నారదుడు","Krishna - కృష్ణుడు"],c:1
 },
 {
-q:"Who is the mother of Lord Krishna?",
-t:"శ్రీకృష్ణుడి తల్లి ఎవరు?",
-a:["Yashoda","Kaushalya","Devaki","Sita"],
-c:2
+q:"Who is Krishna's mother?",
+t:"కృష్ణుడి తల్లి ఎవరు?",
+a:["Yashoda - యశోద","Sita - సీత","Devaki - దేవకి","Kunti - కుంతి"],c:2
 },
 {
-q:"Who is the king of Lanka?",
-t:"లంక రాజు ఎవరు?",
-a:["Ravana","Sugriva","Vibhishana","Indrajit"],
-c:0
+q:"Who was the king of Lanka?",
+t:"లంకకు రాజు ఎవరు?",
+a:["Ravana - రావణుడు","Sugriva - సుగ్రీవుడు","Bali - వాలి","Indra - ఇంద్రుడు"],c:0
 },
 {
-q:"Who gave Bhagavad Gita?",
+q:"Who taught Bhagavad Gita?",
 t:"భగవద్గీతను ఎవరు బోధించారు?",
-a:["Arjuna","Krishna","Bhishma","Drona"],
-c:1
+a:["Arjuna - అర్జునుడు","Krishna - శ్రీకృష్ణుడు","Bhishma - భీష్ముడు","Drona - ద్రోణుడు"],c:1
+},
+{
+q:"Who is the father of Lord Rama?",
+t:"శ్రీరాముడి తండ్రి ఎవరు?",
+a:["Dasharatha - దశరథుడు","Janaka - జనకుడు","Bharata - భరతుడు","Vashishta - వశిష్ఠుడు"],c:0
+},
+{
+q:"Who is the wife of Lord Rama?",
+t:"శ్రీరాముడి భార్య ఎవరు?",
+a:["Radha - రాధ","Draupadi - ద్రౌపది","Sita - సీత","Rukmini - రుక్మిణి"],c:2
+},
+{
+q:"Who is the vehicle of Lord Shiva?",
+t:"శివుని వాహనం ఏది?",
+a:["Garuda - గరుడుడు","Nandi - నంది","Lion - సింహం","Horse - గుర్రం"],c:1
+},
+{
+q:"Who is the teacher of the Pandavas?",
+t:"పాండవులకు గురువు ఎవరు?",
+a:["Drona - ద్రోణాచార్యుడు","Valmiki - వాల్మీకి","Narada - నారదుడు","Vishwamitra - విశ్వామిత్రుడు"],c:0
+},
+{
+q:"Who is the brother of Lord Rama?",
+t:"శ్రీరాముడి సోదరుడు ఎవరు?",
+a:["Ravana - రావణుడు","Lakshmana - లక్ష్మణుడు","Karna - కర్ణుడు","Duryodhana - దుర్యోధనుడు"],c:1
 }
 ];
 
-let index = 0;
-let score = 0;
-let answered = false;
+let i=0,score=0,level=1,answered=false;
 
-function showQuestion() {
- answered = false;
- document.getElementById("result").innerText = "";
- let q = questions[index];
- document.getElementById("question").innerHTML =
- q.q + "<br><br>" + q.t;
- let html = "";
- q.a.forEach((answer,i) => {
- html += `<button onclick="checkAnswer(${i})">${answer}</button>`;
- });
- document.getElementById("answers").innerHTML = html;
- document.getElementById("score").innerText = "Score: " + score;
+function show(){
+answered=false;
+document.getElementById("level").innerText="LEVEL "+level+" / 10";
+document.getElementById("question").innerHTML=
+questions[i].q+"<br><br>"+questions[i].t;
+document.getElementById("result").innerText="";
+document.getElementById("answers").innerHTML="";
+questions[i].a.forEach((a,n)=>{
+let b=document.createElement("button");
+b.innerText=a;
+b.onclick=()=>check(n);
+document.getElementById("answers").appendChild(b);
+});
+document.getElementById("score").innerText="Score: "+score;
 }
 
-function checkAnswer(i) {
- if(answered) return;
- answered = true;
- if(i === questions[index].c) {
- score++;
- document.getElementById("result").innerText = "Correct! 🎉";
- } else {
- document.getElementById("result").innerText = "Try again next time!";
- }
- document.getElementById("score").innerText = "Score: " + score;
+function check(n){
+if(answered)return;
+answered=true;
+if(n===questions[i].c){
+score++;
+document.getElementById("result").innerText="Correct! సరైన సమాధానం! 🎉";
+}else{
+document.getElementById("result").innerText=
+"Wrong! తప్పు. సరైన సమాధానం: "+questions[i].a[questions[i].c];
+}
+document.getElementById("score").innerText="Score: "+score;
 }
 
-function nextQuestion() {
- index++;
- if(index >= questions.length) {
- document.querySelector(".card").innerHTML =
- "<h2>Game Completed! 🏆</h2><h3>Your Score: " +
- score + " / " + questions.length +
- "</h3><button onclick='location.reload()'>Play Again</button>";
- return;
- }
- showQuestion();
+function next(){
+if(!answered){
+document.getElementById("result").innerText="Select an answer! సమాధానం ఎంచుకోండి!";
+return;
 }
-showQuestion();
+i++;
+if(i>=questions.length){
+if(level===10){
+document.querySelector(".card").innerHTML=
+"<h2>🏆 Game Completed!</h2><h3>ఆట పూర్తయింది!</h3><h3>Your Score: "+score+"</h3><button onclick='location.reload()'>Play Again / మళ్లీ ఆడండి</button>";
+return;
+}
+level++;
+i=0;
+alert("Level "+level+" Unlocked! కొత్త స్థాయి తెరుచుకుంది!");
+}
+show();
+}
+show();
 </script>
 </body>
-  </html>
-  
+</html>
